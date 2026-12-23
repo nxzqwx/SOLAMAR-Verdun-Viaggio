@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/alpine_dispatch.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/dispatch.glb" id="2"]
+[ext_resource type="Script" path="res://scripts/world/player.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/camcorder_osd.gd" id="6"]
+[ext_resource type="Shader" path="res://shaders/vhs_crt_clean.gdshader" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/minimal_hud.gd" id="hud"]
+
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.02,0.025,0.03,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.68,0.78,0.92,1)
+ambient_light_energy = 0.12
+tonemap_mode = 3
+tonemap_exposure = 1.05
+tonemap_white = 5.5
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+sdfgi_bounce_feedback = 0.75
+sdfgi_cascades = 4
+sdfgi_min_cell_size = 0.14
+sdfgi_energy = 1.05
+sdfgi_y_scale = 1
+sdfgi_normal_bias = 1.1
+sdfgi_probe_bias = 1.1
+ssr_enabled = true
+ssr_max_steps = 64
+ssr_depth_tolerance = 0.22
+ssao_enabled = true
+ssao_radius = 0.52
+ssao_intensity = 1.2
+ssao_power = 1.25
+ssil_enabled = true
+ssil_radius = 4.0
+ssil_intensity = 0.5
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0015
+volumetric_fog_length = 9.0
+volumetric_fog_anisotropy = 0.65
+volumetric_fog_gi_inject = 0.75
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.21
+glow_bloom = 0.06
+glow_hdr_threshold = 1.18
+glow_blend_mode = 1
+adjustment_enabled = true
+adjustment_saturation = 0.84
+adjustment_contrast = 0.92
+
+[sub_resource type="ShaderMaterial" id="Tape"]
+shader = ExtResource("7")
+
+[node name="AlpineDispatch" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Room" parent="." instance=ExtResource("2")]
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Reflection" type="ReflectionProbe" parent="."]
+position = Vector3(0,1.3,-1.6)
+size = Vector3(3.35,2.77,3.54)
+interior = true
+enable_shadows = true
+box_projection = true
+cull_mask = 1
+
+[node name="Lamp" type="SpotLight3D" parent="."]
+position = Vector3(-0.3,1.447,-2.76)
+light_color = Color(1,0.72,0.42,1)
+light_energy = 2.6
+light_size = 0.066
+light_specular = 0.24
+shadow_enabled = true
+shadow_blur = 1.6
+spot_range = 2.75
+spot_angle = 68.0
+spot_attenuation = 0.7
+spot_angle_attenuation = 0.52
+
+[node name="Window" type="SpotLight3D" parent="."]
+position = Vector3(0.61,1.78,0.05)
+light_color = Color(0.61,0.76,1,1)
+light_energy = 6.8
+light_size = 0.26
+shadow_enabled = true
+shadow_blur = 2.0
+spot_range = 5.2
+spot_angle = 67.0
+spot_attenuation = 0.53
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-1.11,0.68,-1.56)
+unit_size = 1.8
+max_db = -16.0
+volume_db = -17.0
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("3")
+head_height = 1.56
+flashlight_available = false
+walk_speed = 1.9
+consume_cancel = true
+interact_reach = 1.72
+footstep_sfx = "res://assets/audio/sfx_wood_soft.wav"
+footstep_volume_db = -29.0
+note_close_sfx = "res://assets/audio/sfx_page_turn.wav"
+note_close_volume_db = -17.0
+[node name="TapeOverlay" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="CRT" type="ColorRect" parent="TapeOverlay"]
+material = SubResource("Tape")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CamcorderOSD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("6")
+lines = PackedStringArray("PLAY", "19:03", "01.23.1999")
+pixel_scale = 2
+margin_left = 32
+margin_bottom = 25
+
+[node name="MinimalHUD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("hud")
+
+[node name="Top" type="ColorRect" parent="TapeOverlay"]
+color = Color(0,0,0,1)
+anchor_right = 1.0
+mouse_filter = 2
+
+[node name="Bottom" type="ColorRect" parent="TapeOverlay"]
+color = Color(0,0,0,1)
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/alpine_descent.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/gondola_start.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/tower.glb" id="3"]
+[ext_resource type="Shader" path="res://shaders/descent_dawn.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/station_apron/T_StormClouds.png" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/camcorder_osd.gd" id="6"]
+[ext_resource type="Shader" path="res://shaders/vhs_crt_clean.gdshader" id="7"]
+
+[sub_resource type="ShaderMaterial" id="Dawn"]
+shader = ExtResource("4")
+shader_parameter/clouds = ExtResource("5")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Dawn")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.62,0.73,0.92,1)
+ambient_light_energy = 0.34
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.47,0.52,0.65,1)
+fog_density = 0.0026
+fog_sky_affect = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 18.0
+glow_enabled = true
+glow_intensity = 0.72
+
+[sub_resource type="ShaderMaterial" id="Tape"]
+shader = ExtResource("7")
+
+[node name="Descent" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("1")
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_color = Color(1,0.8,0.69,1)
+light_energy = 0.38
+shadow_enabled = true
+directional_shadow_max_distance = 115.0
+
+[node name="Tower" parent="." instance=ExtResource("3")]
+position = Vector3(7.6,0,-4.75)
+rotation = Vector3(0,1.570796,0)
+
+[node name="Gondola" parent="." instance=ExtResource("2")]
+
+[node name="Eye" type="Camera3D" parent="Gondola"]
+near = 0.025
+far = 800.0
+fov = 61.0
+
+[node name="TapeOverlay" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="CRT" type="ColorRect" parent="TapeOverlay"]
+material = SubResource("Tape")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CamcorderOSD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("6")
+lines = PackedStringArray("PLAY", "06:40", "01.24.1999")
+pixel_scale = 2
+margin_left = 32
+margin_bottom = 108
+
+
+[node name="Top" type="ColorRect" parent="TapeOverlay"]
+color = Color(0,0,0,1)
+offset_bottom = 76.0
+anchor_right = 1.0
+mouse_filter = 2
+
+[node name="Bottom" type="ColorRect" parent="TapeOverlay"]
+color = Color(0,0,0,1)
+anchor_right = 1.0
+offset_top = -76.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+
+
+[node name="Black" type="ColorRect" parent="TapeOverlay"]
+color = Color(0,0,0,0)
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

@@ -1,0 +1,158 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/switchback_service.gd" id="11_service"]
+
+[ext_resource type="Script" path="res://scripts/world/alpine_storm_path.gd" id="1_path"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_gust.wav" id="2_gust"]
+[ext_resource type="PackedScene" path="res://assets/models/storm_path.glb" id="3_alpine"]
+[ext_resource type="Script" path="res://scripts/world/player.gd" id="4_player"]
+[ext_resource type="Script" path="res://scripts/ui/minimal_hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://scripts/ui/camcorder_osd.gd" id="6_osd"]
+[ext_resource type="Shader" path="res://shaders/vhs_crt_clean.gdshader" id="7_vhs"]
+[ext_resource type="AudioStream" path="res://assets/audio/amb_storm_slope.wav" id="8_breeze"]
+[ext_resource type="Shader" path="res://shaders/station_dusk_sky.gdshader" id="9_sky"]
+[ext_resource type="Texture2D" path="res://assets/textures/station_apron/T_StormClouds.png" id="10_clouds"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("9_sky")
+shader_parameter/storm = ExtResource("10_clouds")
+shader_parameter/trail_moonlight = true
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("ShaderMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_path"]
+background_mode = 2
+background_energy_multiplier = 0.145
+sky = SubResource("Sky_dusk")
+ambient_light_source = 2
+ambient_light_color = Color(0.61, 0.70, 0.88, 1)
+ambient_light_energy = 0.029
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+sdfgi_min_cell_size = 0.18
+sdfgi_energy = 0.62
+ssr_enabled = true
+ssr_max_steps = 40
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 112.0
+volumetric_fog_sky_affect = 1.0
+tonemap_mode = 4
+glow_enabled = true
+glow_intensity = 0.34
+glow_bloom = 0.04
+glow_hdr_threshold = 0.8
+ssao_enabled = true
+ssao_radius = 0.6
+fog_enabled = true
+fog_mode = 1
+fog_density = 0.76
+fog_light_color = Color(0.092, 0.106, 0.126, 1)
+fog_depth_begin = 12.0
+fog_depth_end = 102.0
+fog_sky_affect = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tape"]
+shader = ExtResource("7_vhs")
+shader_parameter/vignette_strength = 0.02
+
+[sub_resource type="FogMaterial" id="Mist"]
+density = 0.014
+edge_fade = 0.7
+emission = Color(0.006,0.008,0.011,1)
+
+[sub_resource type="FogMaterial" id="WindowHaze"]
+density = 0.049
+edge_fade = 0.92
+emission = Color(0.29, 0.232, 0.146, 1)
+
+[sub_resource type="FogMaterial" id="Cloud"]
+density = 0.52
+albedo = Color(0.35, 0.39, 0.45, 1)
+edge_fade = 0.55
+emission = Color(0.064, 0.079, 0.094, 1)
+
+[node name="AlpineStormPath" type="Node3D"]
+script = ExtResource("1_path")
+
+[node name="Trail" parent="." instance=ExtResource("3_alpine")]
+
+[node name="Service" type="Node3D" parent="."]
+script = ExtResource("11_service")
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.04612, 0)
+script = ExtResource("4_player")
+walk_speed = 2.05
+flashlight_available = false
+consume_cancel = false
+footstep_sfx = "res://assets/audio/sfx_step_snow.wav"
+footstep_volume_db = -17.0
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_path")
+
+[node name="DuskSky" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.60, -0.65, 0)
+light_color = Color(0.65, 0.77, 1.0, 1)
+light_energy = 0.027
+light_angular_distance = 1.0
+shadow_enabled = true
+directional_shadow_max_distance = 53.0
+
+[node name="Pass" type="ReflectionProbe" parent="."]
+position = Vector3(0, 2, -8)
+size = Vector3(22, 12, 32)
+box_projection = true
+cull_mask = 1
+intensity = 0.23
+
+[node name="UphillCloud" type="FogVolume" parent="."]
+position = Vector3(0, 3, 13)
+size = Vector3(45, 28, 19)
+material = SubResource("Cloud")
+
+[node name="ValleyHaze" type="FogVolume" parent="."]
+position = Vector3(-22.8, -12.9, -34)
+size = Vector3(12, 4, 9)
+material = SubResource("WindowHaze")
+
+[node name="Mist" type="FogVolume" parent="."]
+position = Vector3(-3, 3, -23)
+size = Vector3(36, 20, 32)
+material = SubResource("Mist")
+
+[node name="Gust" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_gust")
+
+[node name="Interval" type="Timer" parent="Gust"]
+one_shot = true
+wait_time = 6.0
+[node name="Breeze" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_breeze")
+volume_db = -17.0
+
+[node name="TapeOverlay" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="CRT" type="ColorRect" parent="TapeOverlay"]
+material = SubResource("ShaderMaterial_tape")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CamcorderOSD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("6_osd")
+lines = PackedStringArray("PLAY", "18:35", "01.23.1999")
+pixel_scale = 2
+margin_left = 32
+margin_bottom = 25
+
+[node name="MinimalHUD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("5_hud")

@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://b8nkn2miaxky"]
+
+[ext_resource type="Script" uid="uid://cixypx0m4rx7" path="res://scripts/ui/alpine_main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/alpine_menu_view.gd" id="2_view"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_empty"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+content_margin_left = 17.0
+content_margin_right = 14.0
+bg_color = Color(0.13, 0.16, 0.19, 0.78)
+border_width_left = 3
+border_color = Color(0.84, 0.63, 0.38, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_press"]
+content_margin_left = 17.0
+content_margin_right = 14.0
+bg_color = Color(0.27, 0.22, 0.17, 0.92)
+border_width_left = 3
+border_color = Color(0.99, 0.79, 0.48, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_body"]
+font_names = PackedStringArray("Bahnschrift", "Noto Sans", "DejaVu Sans")
+font_weight = 500
+
+[sub_resource type="Theme" id="Theme_menu"]
+default_font = SubResource("SystemFont_body")
+default_font_size = 26
+Button/colors/font_color = Color(0.82, 0.86, 0.89, 1)
+Button/colors/font_focus_color = Color(1, 0.91, 0.76, 1)
+Button/colors/font_hover_color = Color(1, 0.91, 0.76, 1)
+Button/colors/font_pressed_color = Color(1, 0.91, 0.76, 1)
+Button/styles/disabled = SubResource("StyleBox_empty")
+Button/styles/focus = SubResource("StyleBox_hover")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/normal = SubResource("StyleBox_empty")
+Button/styles/pressed = SubResource("StyleBox_press")
+
+[sub_resource type="Gradient" id="Gradient_scrim"]
+offsets = PackedFloat32Array(0, 0.47, 0.83, 1)
+colors = PackedColorArray(0.013, 0.022, 0.035, 0.93, 0.013, 0.022, 0.035, 0.63, 0.013, 0.022, 0.035, 0.1, 0.013, 0.022, 0.035, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_scrim"]
+gradient = SubResource("Gradient_scrim")
+width = 512
+height = 8
+
+[sub_resource type="SystemFont" id="SystemFont_title"]
+font_names = PackedStringArray("Georgia", "Noto Serif", "DejaVu Serif")
+
+[node name="AlpineMainMenu" type="Control" unique_id=1003350893]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_menu")
+script = ExtResource("1_menu")
+
+[node name="Valley" type="Node3D" parent="."]
+script = ExtResource("2_view")
+
+[node name="Scrim" type="TextureRect" parent="." unique_id=292303816]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture_scrim")
+expand_mode = 1
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=347143073]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0875
+anchor_top = 0.31
+anchor_right = 0.0875
+anchor_bottom = 0.31
+offset_right = 480.0
+theme_override_constants/separation = 0
+
+[node name="Location" type="Label" parent="Content" unique_id=1603502310]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.71, 0.51, 1)
+theme_override_font_sizes/font_size = 19
+text = "ALPINE REFUGE"
+
+[node name="Title" type="Label" parent="Content" unique_id=1192169712]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_title")
+theme_override_font_sizes/font_size = 74
+text = "Solamar ’99"
+
+[node name="Rule" type="ColorRect" parent="Content" unique_id=349565809]
+custom_minimum_size = Vector2(63, 2)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0.79, 0.61, 0.4, 0.83)
+
+[node name="OptionsSpacing" type="Control" parent="Content" unique_id=1031902062]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StartGame" type="Button" parent="Content" unique_id=527283784]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../Quit")
+text = "  Start Game"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Content" unique_id=21631417]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_top = NodePath("../StartGame")
+focus_neighbor_bottom = NodePath("../StartGame")
+text = "  Quit"
+alignment = 0
+

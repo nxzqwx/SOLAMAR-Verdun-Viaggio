@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://cyp0h4eyrfw0y"]
+
+[ext_resource type="Script" uid="uid://c32oxcrbh808f" path="res://scripts/world/alpine_station_apron.gd" id="1_apron"]
+[ext_resource type="Script" uid="uid://b323i3x8y3pfw" path="res://scripts/world/alpine_backdrop.gd" id="2_backdrop"]
+[ext_resource type="PackedScene" uid="uid://rp8ntc1mgrl2" path="res://assets/models/gondola_start.glb" id="3_alpine"]
+[ext_resource type="Script" uid="uid://cl08pqe2qxnbp" path="res://scripts/world/player.gd" id="4_player"]
+[ext_resource type="Script" uid="uid://jqkirl4wthd6" path="res://scripts/ui/minimal_hud.gd" id="5_hud"]
+[ext_resource type="Script" uid="uid://d0vc1gee1tmak" path="res://scripts/ui/camcorder_osd.gd" id="6_osd"]
+[ext_resource type="Shader" uid="uid://beklont7kosfy" path="res://shaders/vhs_crt_clean.gdshader" id="7_vhs"]
+[ext_resource type="AudioStream" uid="uid://kgn1hixe6y40" path="res://assets/audio/amb_storm_slope.wav" id="8_breeze"]
+[ext_resource type="Shader" uid="uid://bs8fbroyqh4lc" path="res://shaders/station_dusk_sky.gdshader" id="9_sky"]
+[ext_resource type="Texture2D" uid="uid://bx0w6jrdfeblj" path="res://assets/textures/station_apron/T_StormClouds.png" id="10_clouds"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("9_sky")
+shader_parameter/storm = ExtResource("10_clouds")
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("ShaderMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_apron"]
+background_mode = 2
+sky = SubResource("Sky_dusk")
+ambient_light_source = 2
+ambient_light_color = Color(0.61, 0.7, 0.88, 1)
+ambient_light_energy = 0.23
+tonemap_mode = 4
+ssr_enabled = true
+ssr_max_steps = 40
+ssao_enabled = true
+ssao_radius = 0.6
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+sdfgi_min_cell_size = 0.18
+sdfgi_energy = 0.62
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.196, 0.255, 0.308, 1)
+fog_density = 0.76
+fog_sky_affect = 0.0
+fog_depth_begin = 12.0
+fog_depth_end = 390.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 112.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tape"]
+shader = ExtResource("7_vhs")
+shader_parameter/crt_curvature = 0.0015
+shader_parameter/chroma_aberration = 0.00035
+shader_parameter/dither_strength = 0.2
+shader_parameter/vhs_bar_height = 0.005
+shader_parameter/vignette_strength = 0.02
+
+[node name="AlpineStationApron" type="Node3D" unique_id=971495623]
+script = ExtResource("1_apron")
+
+[node name="Mountainside" type="Node3D" parent="." unique_id=1736699964]
+script = ExtResource("2_backdrop")
+source_model = ExtResource("3_alpine")
+
+[node name="ApronGeometry" type="Node3D" parent="." unique_id=1508174516]
+
+[node name="ApronCollision" type="StaticBody3D" parent="." unique_id=1407193455]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1402029780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.026, 4.24)
+script = ExtResource("4_player")
+walk_speed = 2.05
+flashlight_available = false
+footstep_sfx = "res://assets/audio/sfx_step_snow.wav"
+footstep_volume_db = -17.0
+consume_cancel = true
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=90333504]
+environment = SubResource("Environment_apron")
+
+[node name="DuskSky" type="DirectionalLight3D" parent="." unique_id=14021690]
+transform = Transform3D(0.7960838, 0.34171396, -0.4994819, 0, 0.8253356, 0.5646425, 0.6051864, -0.44950274, 0.6570363, 0, 0, 0)
+light_color = Color(0.65, 0.77, 1, 1)
+light_energy = 0.39
+light_angular_distance = 1.0
+shadow_enabled = true
+directional_shadow_max_distance = 53.0
+
+[node name="EntranceLight" type="SpotLight3D" parent="." unique_id=1613064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 2.4, -1.51)
+light_color = Color(1, 0.67, 0.37, 1)
+light_energy = 3.5
+light_size = 0.14
+shadow_enabled = true
+shadow_blur = 1.7
+spot_range = 6.0
+spot_angle = 57.0
+
+[node name="Breeze" type="AudioStreamPlayer" parent="." unique_id=77560429]
+stream = ExtResource("8_breeze")
+volume_db = -17.0
+
+[node name="TapeOverlay" type="CanvasLayer" parent="." unique_id=743966883]
+layer = 5
+
+[node name="CRT" type="ColorRect" parent="TapeOverlay" unique_id=608795685]
+material = SubResource("ShaderMaterial_tape")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CamcorderOSD" type="Control" parent="TapeOverlay" unique_id=344293849]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_osd")
+lines = PackedStringArray("PLAY", "17:48", "01.23.1999")
+pixel_scale = 2
+margin_left = 32
+margin_bottom = 25
+
+[node name="MinimalHUD" type="Control" parent="TapeOverlay" unique_id=1195007537]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_hud")

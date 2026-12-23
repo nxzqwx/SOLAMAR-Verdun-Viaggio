@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/preview/tower_weather.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/preview/tower_study.glb" id="2"]
+[ext_resource type="Script" path="res://scripts/world/player.gd" id="4_player"]
+[ext_resource type="Script" path="res://scripts/ui/camcorder_osd.gd" id="6_osd"]
+[ext_resource type="Shader" path="res://shaders/vhs_crt_clean.gdshader" id="7_vhs"]
+[ext_resource type="AudioStream" path="res://assets/audio/amb_storm_tower.wav" id="8_breeze"]
+[ext_resource type="Shader" path="res://shaders/tower_sky.gdshader" id="9_sky"]
+[ext_resource type="Texture2D" path="res://assets/textures/station_apron/T_StormClouds.png" id="10_clouds"]
+
+[ext_resource type="Shader" path="res://shaders/tower_beacon.gdshader" id="beam"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("9_sky")
+shader_parameter/clouds = ExtResource("10_clouds")
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("ShaderMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_path"]
+background_mode = 2
+background_energy_multiplier = 0.65
+sky = SubResource("Sky_dusk")
+ambient_light_source = 2
+ambient_light_color = Color(0.61,0.73,0.92,1)
+ambient_light_energy = 0.29
+tonemap_mode = 3
+ssao_enabled = true
+ssao_radius = 0.43
+ssao_intensity = 1.8
+glow_enabled = true
+glow_intensity = 0.36
+glow_bloom = 0.06
+glow_hdr_threshold = 1.1
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 54.0
+volumetric_fog_detail_spread = 1.3
+volumetric_fog_sky_affect = 1.0
+volumetric_fog_temporal_reprojection_amount = 0.55
+volumetric_fog_anisotropy = 0.13
+adjustment_enabled = true
+adjustment_saturation = 0.77
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tape"]
+shader = ExtResource("7_vhs")
+shader_parameter/vignette_strength = 0.085
+
+[sub_resource type="ShaderMaterial" id="Optics"]
+shader = ExtResource("beam")
+
+[node name="TowerWeather" type="Node3D"]
+script = ExtResource("1")
+[node name="Study" parent="." instance=ExtResource("2")]
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_path")
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.54, -0.75, 0)
+light_color = Color(0.87,0.92,1,1)
+light_energy = 0.46
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+directional_shadow_max_distance = 36.0
+[node name="DoorLamp" type="OmniLight3D" parent="."]
+position = Vector3(0.76,1.95,-11.27)
+light_energy = 0.22
+light_color = Color(1,0.71,0.39,1)
+light_specular = 0.24
+omni_range = 4.5
+shadow_enabled = true
+[node name="Sweep" type="SpotLight3D" parent="."]
+position = Vector3(0.82,4.54,-7.4)
+light_energy = 0.0
+light_color = Color(1,0.055,0.022,1)
+light_volumetric_fog_energy = 0.0
+spot_angle = 15.0
+spot_angle_attenuation = 1.5
+spot_range = 25.0
+spot_attenuation = 0.72
+[node name="Optics" type="FogVolume" parent="."]
+position = Vector3(0.82,4.54,-7.4)
+size = Vector3(25,16,25)
+material = SubResource("Optics")
+visible = false
+[node name="RedSpill" type="OmniLight3D" parent="."]
+position = Vector3(0.75,4.62,-7.15)
+light_color = Color(1,0.055,0.015,1)
+light_energy = 0.0
+omni_range = 4.0
+light_volumetric_fog_energy = 0.25
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("4_player")
+position = Vector3(-0.25,0.01,0)
+walk_speed = 1.85
+flashlight_available = false
+footsteps_enabled = false
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_breeze")
+volume_db = -16.0
+[node name="TapeOverlay" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="CRT" type="ColorRect" parent="TapeOverlay"]
+material = SubResource("ShaderMaterial_tape")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CamcorderOSD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("6_osd")
+lines = PackedStringArray("PLAY", "23:52", "01.23.1999")
+pixel_scale = 2
+margin_left = 32
+margin_bottom = 25

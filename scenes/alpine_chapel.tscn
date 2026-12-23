@@ -1,0 +1,390 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/alpine_chapel_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/chapel.glb" id="2"]
+[ext_resource type="Script" path="res://scripts/world/player.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/camcorder_osd.gd" id="6"]
+[ext_resource type="Shader" path="res://shaders/vhs_crt_clean.gdshader" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/minimal_hud.gd" id="hud"]
+[ext_resource type="AudioStream" path="res://assets/audio/amb_storm_slope.wav" id="wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/amb_room_library.wav" id="room"]
+[ext_resource type="AudioStream" path="res://assets/audio/amb_chapel_candles.ogg" id="hiss"]
+[ext_resource type="AudioStream" path="res://assets/audio/amb_storm_tower.wav" id="gale"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_chapel_bell.ogg" id="bell"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_chapel_door.ogg" id="door"]
+
+[ext_resource type="PackedScene" path="res://assets/models/chapel_furnishings.glb" id="furnishings"]
+
+[sub_resource type="CylinderShape3D" id="Trunk"]
+height = 2.8
+radius = 0.21
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.14,0.18,0.245,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.74,0.76,0.82,1)
+ambient_light_energy = 0.48
+tonemap_mode = 3
+tonemap_exposure = 0.97
+tonemap_white = 5.5
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+sdfgi_bounce_feedback = 0.75
+sdfgi_cascades = 4
+sdfgi_min_cell_size = 0.14
+sdfgi_energy = 1.65
+sdfgi_y_scale = 1
+sdfgi_normal_bias = 1.1
+sdfgi_probe_bias = 1.1
+ssr_enabled = true
+ssr_max_steps = 64
+ssr_depth_tolerance = 0.22
+ssao_enabled = true
+ssao_radius = 0.52
+ssao_intensity = 1.2
+ssao_power = 1.25
+ssil_enabled = true
+ssil_radius = 4.0
+ssil_intensity = 0.5
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_albedo = Color(0.62,0.68,0.78,1)
+volumetric_fog_length = 40.0
+volumetric_fog_detail_spread = 1.5
+volumetric_fog_anisotropy = 0.25
+volumetric_fog_gi_inject = 0.5
+volumetric_fog_ambient_inject = 0.35
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.32
+glow_bloom = 0.06
+glow_hdr_threshold = 1.18
+glow_blend_mode = 1
+adjustment_enabled = true
+adjustment_saturation = 0.62
+adjustment_contrast = 0.96
+
+[sub_resource type="FogMaterial" id="Bank"]
+density = 1.1
+albedo = Color(0.2,0.23,0.3,1)
+emission = Color(0.15,0.19,0.25,1)
+height_falloff = 0.12
+edge_fade = 0.9
+
+[sub_resource type="FogMaterial" id="TerraceMist"]
+density = 0.025
+albedo = Color(0.7,0.76,0.88,1)
+height_falloff = 0.35
+edge_fade = 0.6
+
+[sub_resource type="FogMaterial" id="Shaft"]
+density = 0.018
+albedo = Color(0.82,0.88,1,1)
+edge_fade = 0.5
+
+[sub_resource type="FogMaterial" id="ThresholdMist"]
+density = 0.0
+albedo = Color(1,0.89,0.71,1)
+emission = Color(2.4,1.52,0.77,1)
+edge_fade = 0.85
+
+[sub_resource type="ShaderMaterial" id="Tape"]
+shader = ExtResource("7")
+
+[node name="AlpineChapel" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Room" parent="." instance=ExtResource("2")]
+
+[node name="Furnishings" parent="." instance=ExtResource("furnishings")]
+
+[node name="FirBases" type="StaticBody3D" parent="."]
+
+[node name="Left" type="CollisionShape3D" parent="FirBases"]
+position = Vector3(-4.39,1.05,2.61)
+shape = SubResource("Trunk")
+
+[node name="Right" type="CollisionShape3D" parent="FirBases"]
+position = Vector3(4.32,1.05,3.18)
+shape = SubResource("Trunk")
+
+[node name="Inscription" type="Label3D" parent="."]
+position = Vector3(0,3.593,-9.225)
+text = "I N R I"
+font_size = 48
+pixel_size = 0.00115
+outline_size = 0
+modulate = Color(0.095,0.044,0.024,1)
+shaded = true
+
+[node name="Votives" type="OmniLight3D" parent="."]
+position = Vector3(-2.56,1.21,1.36)
+light_color = Color(1,0.46,0.18,1)
+light_energy = 1.28
+light_specular = 0.2
+light_volumetric_fog_energy = 0
+omni_range = 2.85
+omni_attenuation = 1.2
+shadow_enabled = true
+light_size = 0.11
+
+[node name="Sanctuary" type="SpotLight3D" parent="."]
+position = Vector3(-0.72,3.87,-7.42)
+light_color = Color(1,0.81,0.56,1)
+light_energy = 2.35
+light_specular = 0.32
+light_volumetric_fog_energy = 0
+light_size = 0.12
+shadow_enabled = true
+spot_range = 3.65
+spot_attenuation = 0.85
+spot_angle = 33.0
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Nave" type="ReflectionProbe" parent="."]
+position = Vector3(0,2.6,-4.7)
+size = Vector3(6,5.2,9.4)
+interior = true
+enable_shadows = true
+box_projection = true
+cull_mask = 1
+intensity = 0.5
+
+[node name="AltarLight" type="OmniLight3D" parent="."]
+position = Vector3(0,1.55,-8.45)
+light_color = Color(1,0.69,0.36,1)
+light_energy = 1.35
+light_indirect_energy = 1.3
+light_volumetric_fog_energy = 0.0
+light_specular = 0.35
+light_size = 0.22
+shadow_enabled = true
+shadow_blur = 1.6
+omni_range = 6.5
+omni_attenuation = 1.25
+
+[node name="CandelabraLight" type="OmniLight3D" parent="."]
+position = Vector3(1.35,1.5,-7.85)
+light_color = Color(1,0.69,0.36,1)
+light_energy = 0.65
+light_indirect_energy = 1.2
+light_volumetric_fog_energy = 0.0
+light_specular = 0.3
+light_size = 0.3
+shadow_enabled = true
+shadow_blur = 1.6
+omni_range = 4.5
+omni_attenuation = 1.3
+
+[node name="LanternLight" type="OmniLight3D" parent="."]
+position = Vector3(0,2.58,-7.0)
+light_color = Color(1,0.62,0.3,1)
+light_energy = 1.1
+light_indirect_energy = 0.8
+light_volumetric_fog_energy = 0.0
+light_specular = 0.2
+light_size = 0.12
+shadow_enabled = true
+shadow_blur = 1.2
+omni_range = 5.0
+omni_attenuation = 1.4
+
+[node name="LancetMoon" type="SpotLight3D" parent="."]
+position = Vector3(-9.0,4.1,-6.6)
+light_color = Color(0.76,0.85,1,1)
+light_energy = 26.0
+light_indirect_energy = 0.6
+light_volumetric_fog_energy = 2.6
+light_specular = 0.25
+light_size = 0.5
+shadow_enabled = true
+shadow_blur = 1.5
+spot_range = 16.0
+spot_attenuation = 0.6
+spot_angle = 9.0
+spot_angle_attenuation = 1.6
+
+[node name="LancetShaft" type="FogVolume" parent="."]
+position = Vector3(-1.4,1.25,-4.0)
+size = Vector3(3.2,2.5,2.9)
+material = SubResource("Shaft")
+
+[node name="ThresholdMist" type="FogVolume" parent="."]
+position = Vector3(0,1.2,3.8)
+size = Vector3(5,4.8,6.8)
+shape = 0
+material = SubResource("ThresholdMist")
+visible = false
+
+[node name="ThresholdLight" type="SpotLight3D" parent="."]
+position = Vector3(0,2.1,3.35)
+light_color = Color(1,0.815,0.55,1)
+light_energy = 0.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.24
+light_specular = 0.45
+light_size = 0.18
+shadow_enabled = true
+shadow_blur = 1.8
+spot_range = 11.0
+spot_attenuation = 0.55
+spot_angle = 33.0
+spot_angle_attenuation = 1.2
+visible = false
+
+[node name="DoorSpill" type="SpotLight3D" parent="."]
+position = Vector3(0,2.3,0.4)
+light_color = Color(1,0.6,0.3,1)
+light_energy = 3.8
+light_indirect_energy = 0.5
+light_volumetric_fog_energy = 1.2
+light_specular = 0.2
+light_size = 0.9
+shadow_enabled = true
+shadow_blur = 3.5
+spot_range = 14.0
+spot_attenuation = 1.5
+spot_angle = 30.0
+spot_angle_attenuation = 2.2
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+light_color = Color(0.55,0.65,0.9,1)
+light_energy = 0.72
+light_angular_distance = 3.0
+light_indirect_energy = 0.3
+light_volumetric_fog_energy = 0.4
+light_specular = 0.2
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 40.0
+
+[node name="PorchLamp" type="OmniLight3D" parent="."]
+position = Vector3(0,2.77,3.21)
+light_color = Color(1,0.68,0.35,1)
+light_energy = 1.54
+light_specular = 0.3
+light_volumetric_fog_energy = 0.1
+light_size = 0.18
+shadow_enabled = true
+omni_range = 6.8
+omni_attenuation = 1.15
+
+[node name="AisleLamp" type="OmniLight3D" parent="."]
+position = Vector3(0,2.87,-2.3)
+light_color = Color(1,0.758,0.5,1)
+light_energy = 1.37
+light_specular = 0.3
+light_volumetric_fog_energy = 0.1
+light_size = 0.18
+shadow_enabled = true
+omni_range = 6
+omni_attenuation = 1.15
+
+[node name="WindowBounce" type="OmniLight3D" parent="."]
+position = Vector3(-2.2,1.8,-4.5)
+light_color = Color(0.65,0.79,1,1)
+light_energy = 0.68
+light_specular = 0.3
+light_volumetric_fog_energy = 0.1
+light_size = 0.18
+shadow_enabled = false
+omni_range = 5.2
+omni_attenuation = 1.15
+
+[node name="SouthBank" type="FogVolume" parent="."]
+position = Vector3(0,3,21)
+size = Vector3(44,24,17)
+material = SubResource("Bank")
+
+[node name="ValleyBank" type="FogVolume" parent="."]
+position = Vector3(-12.6,4,2)
+size = Vector3(12,32,40)
+material = SubResource("Bank")
+
+[node name="UphillBank" type="FogVolume" parent="."]
+position = Vector3(11.4,6,2)
+size = Vector3(11,32,40)
+material = SubResource("Bank")
+
+[node name="NorthBank" type="FogVolume" parent="."]
+position = Vector3(0,8,-19)
+size = Vector3(44,32,12)
+material = SubResource("Bank")
+
+[node name="Mist" type="FogVolume" parent="."]
+position = Vector3(0,0.6,9.2)
+size = Vector3(13,2.6,12)
+material = SubResource("TerraceMist")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("3")
+flashlight_available = false
+consume_cancel = true
+walk_speed = 1.9
+interact_reach = 1.45
+footstep_sfx = "res://assets/audio/sfx_step_snow.wav"
+footstep_volume_db = -26.0
+note_close_sfx = "res://assets/audio/sfx_page_turn.wav"
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("wind")
+volume_db = -18.0
+
+[node name="RoomTone" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("room")
+volume_db = -60.0
+
+[node name="CandleHiss" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0,1.5,-8.5)
+stream = ExtResource("hiss")
+unit_size = 0.8
+max_distance = 6.0
+volume_db = -26.0
+
+[node name="LancetWind" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-3.4,1.8,-4.5)
+stream = ExtResource("gale")
+unit_size = 2.0
+max_distance = 12.0
+volume_db = -60.0
+
+[node name="Bell" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0,7.9,1.7)
+stream = ExtResource("bell")
+unit_size = 9.0
+max_distance = 60.0
+volume_db = -2.0
+
+[node name="Door" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0,1.3,2.55)
+stream = ExtResource("door")
+unit_size = 3.0
+max_distance = 20.0
+volume_db = -3.0
+[node name="TapeOverlay" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="CRT" type="ColorRect" parent="TapeOverlay"]
+material = SubResource("Tape")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CamcorderOSD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("6")
+lines = PackedStringArray("PLAY", "19:03", "01.23.1999")
+pixel_scale = 2
+margin_left = 32
+margin_bottom = 25
+
+[node name="MinimalHUD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("hud")

@@ -1,0 +1,20 @@
+raw_storm_slope.ogg <- ID:617560 "city ambiance heavy snow wind.wav" by itinerantmonk108 (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/itinerantmonk108/sounds/617560/
+raw_storm_tower.ogg <- ID:678983 "16th. fl. At the Top of the Stairs, the entrance to the Roof... during a Blizzard  C.aif" by JohnLaVine333 (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/JohnLaVine333/sounds/678983/
+raw_breeze_village.ogg <- ID:547472 "WIND - 1" by SamuelGremaud (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/SamuelGremaud/sounds/547472/
+raw_room_dorm.ogg <- ID:766159 "Bedroom ambience" by mernantau (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/mernantau/sounds/766159/
+raw_room_library.ogg <- ID:205173 "QUIET_CLASSROOM_ROOMTONE_02.wav" by justingregoire (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/justingregoire/sounds/205173/
+raw_room_cabin.ogg <- ID:705421 "Room Tone: McFarlin Auditorium" by lakewoodsound (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/lakewoodsound/sounds/705421/
+raw_room_furnace.ogg <- ID:637805 "room tone quiet cellar with distant noises.flac" by kyles (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/kyles/sounds/637805/
+raw_snowstep.ogg <- ID:384421 "Footstep in the snow_03 [RAW]" by cabled_mess (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/cabled_mess/sounds/384421/
+raw_metalcreak.ogg <- ID:815606 "quiet metal creaking" by squarfington (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/squarfington/sounds/815606/
+raw_hut_hum.ogg <- ID:453444 "hum electric transformer in large room1.flac" by kyles (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/kyles/sounds/453444/
+raw_bell.ogg <- ID:578543 "Church Bell 1" by nomiqbomi (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/nomiqbomi/sounds/578543/
+raw_woodcreak.ogg <- ID:590157 "Creaking Wood 9.wav" by Greg_Surr (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/Greg_Surr/sounds/590157/
+raw_page.ogg <- ID:59880 "turn_paper_sheet2.wav" by vibe_crc (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/vibe_crc/sounds/59880/
+raw_metaldoor.ogg <- ID:700705 "Metal Door Squeaking 8 (Medium)" by MathewHenry (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/MathewHenry/sounds/700705/
+raw_fire.ogg <- ID:770108 "Fire - Chimney / Stove" by Vrymaa (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/Vrymaa/sounds/770108/
+raw_room_cabin2.ogg <- ID:184452 "Mechanical Ventilation (bathroom).wav" by Yuval (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/Yuval/sounds/184452/
+raw_chapel_stone_steps.ogg <- ID:757207 "Footsteps stone floor" by HenKonen (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/HenKonen/sounds/757207/
+raw_chapel_candle.ogg <- ID:680475 "Candle double wood wick flame stereo 02.wav" by roisin.gleeson (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/roisin.gleeson/sounds/680475/
+raw_chapel_keys.ogg <- ID:485116 "Keys Jingling 2_2" by Joao_Janz (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/Joao_Janz/sounds/485116/
+raw_chapel_door.ogg <- ID:402465 "Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre" by LampEight (http://creativecommons.org/publicdomain/zero/1.0/) https://freesound.org/people/LampEight/sounds/402465/

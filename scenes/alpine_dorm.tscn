@@ -1,0 +1,244 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/alpine_dorm.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/dorm.glb" id="2"]
+[ext_resource type="Script" path="res://scripts/world/player.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/camcorder_osd.gd" id="6"]
+[ext_resource type="Shader" path="res://shaders/vhs_crt_clean.gdshader" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/minimal_hud.gd" id="hud"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.02,0.025,0.03,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.68,0.78,0.92,1)
+ambient_light_energy = 0.49
+tonemap_mode = 3
+tonemap_exposure = 1.05
+tonemap_white = 5.5
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+sdfgi_bounce_feedback = 0.75
+sdfgi_cascades = 4
+sdfgi_min_cell_size = 0.14
+sdfgi_energy = 1.65
+sdfgi_y_scale = 1
+sdfgi_normal_bias = 1.1
+sdfgi_probe_bias = 1.1
+ssr_enabled = true
+ssr_max_steps = 64
+ssr_depth_tolerance = 0.22
+ssao_enabled = true
+ssao_radius = 0.52
+ssao_intensity = 1.2
+ssao_power = 1.25
+ssil_enabled = true
+ssil_radius = 4.0
+ssil_intensity = 0.5
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0015
+volumetric_fog_length = 9.0
+volumetric_fog_anisotropy = 0.65
+volumetric_fog_gi_inject = 0.75
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.32
+glow_bloom = 0.06
+glow_hdr_threshold = 1.18
+glow_blend_mode = 1
+adjustment_enabled = true
+adjustment_saturation = 0.62
+adjustment_contrast = 0.91
+
+[sub_resource type="FogMaterial" id="Mist"]
+density = 0.08
+albedo = Color(0.78,0.86,1,1)
+edge_fade = 0.7
+
+[sub_resource type="ParticleProcessMaterial" id="Drift"]
+emission_shape = 3
+emission_box_extents = Vector3(1.2,0.6,1.1)
+direction = Vector3(0,1,0)
+spread = 80.0
+initial_velocity_min = 0.01
+initial_velocity_max = 0.036
+gravity = Vector3(0.002,0,0.001)
+scale_min = 0.4
+
+[sub_resource type="SphereMesh" id="Dust"]
+radius = 0.0024
+height = 0.0048
+radial_segments = 6
+rings = 3
+
+[sub_resource type="ShaderMaterial" id="Tape"]
+shader = ExtResource("7")
+
+[sub_resource type="ParticleProcessMaterial" id="Flurry"]
+emission_shape = 3
+emission_box_extents = Vector3(3,0.2,0.85)
+direction = Vector3(0.35,-1,0)
+spread = 10.0
+initial_velocity_min = 0.9
+initial_velocity_max = 1.65
+gravity = Vector3(0.04,-0.2,0)
+
+[sub_resource type="StandardMaterial3D" id="Ice"]
+shading_mode = 0
+albedo_color = Color(0.79,0.87,0.98,1)
+
+[sub_resource type="SphereMesh" id="Flake"]
+material = SubResource("Ice")
+radius = 0.009
+height = 0.028
+radial_segments = 5
+rings = 2
+
+[node name="AlpineDorm" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Room" parent="." instance=ExtResource("2")]
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Reflection" type="ReflectionProbe" parent="."]
+position = Vector3(0,1.5,-2.9)
+size = Vector3(4.12,3.08,5.9)
+interior = true
+enable_shadows = true
+box_projection = true
+cull_mask = 1
+intensity = 0.55
+[node name="Window" type="SpotLight3D" parent="."]
+position = Vector3(0.18,2.15,-6.32)
+light_color = Color(0.65,0.81,1,1)
+light_energy = 0.72
+light_size = 0.32
+light_specular = 0.0
+shadow_enabled = true
+shadow_blur = 2.0
+spot_range = 7.6
+spot_angle = 65.0
+spot_attenuation = 0.7
+
+[node name="Cage" type="OmniLight3D" parent="."]
+position = Vector3(-1.829,2.436,-3.993)
+light_color = Color(1,0.79,0.53,1)
+light_energy = 0.88
+light_size = 0.11
+shadow_enabled = true
+omni_range = 3.6
+omni_attenuation = 1.15
+
+[node name="Threshold" type="SpotLight3D" parent="."]
+position = Vector3(0,1.96,0.42)
+light_color = Color(1,0.76,0.49,1)
+light_energy = 0.65
+shadow_enabled = true
+spot_range = 3.9
+spot_angle = 43.0
+
+[node name="Storm" type="FogVolume" parent="."]
+position = Vector3(0,2,-8.5)
+size = Vector3(10,8,5)
+material = SubResource("Mist")
+
+[node name="Motes" type="GPUParticles3D" parent="."]
+position = Vector3(-0.64,1.98,-3.9)
+cast_shadow = 0
+gi_mode = 0
+amount = 96
+lifetime = 9.0
+preprocess = 9.0
+process_material = SubResource("Drift")
+draw_pass_1 = SubResource("Dust")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("3")
+flashlight_available = false
+consume_cancel = true
+walk_speed = 1.9
+interact_reach = 1.45
+footstep_sfx = "res://assets/audio/sfx_wood_soft.wav"
+footstep_volume_db = -29.0
+note_close_sfx = "res://assets/audio/sfx_page_turn.wav"
+
+[node name="TapeOverlay" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="CRT" type="ColorRect" parent="TapeOverlay"]
+material = SubResource("Tape")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CamcorderOSD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("6")
+lines = PackedStringArray("PLAY", "19:03", "01.23.1999")
+pixel_scale = 2
+margin_left = 32
+margin_bottom = 25
+
+[node name="Snow" type="GPUParticles3D" parent="."]
+position = Vector3(-0.7,4,-7.2)
+visibility_aabb = AABB(-4,-9,-2,10,10,4)
+amount = 600
+lifetime = 5.0
+preprocess = 5.0
+cast_shadow = 0
+process_material = SubResource("Flurry")
+draw_pass_1 = SubResource("Flake")
+
+
+[node name="SillBounce" type="OmniLight3D" parent="."]
+position = Vector3(0.18,1.56,-4.86)
+light_color = Color(0.67,0.82,1,1)
+light_energy = 0.65
+light_specular = 0.0
+light_size = 0.15
+omni_attenuation = 0.72
+omni_range = 5.8
+shadow_enabled = true
+
+[node name="ShelfBounce" type="SpotLight3D" parent="."]
+position = Vector3(-1.57,1.31,-2.29)
+light_color = Color(1,0.82,0.61,1)
+light_energy = 0.68
+light_specular = 0.18
+shadow_enabled = true
+spot_range = 0.76
+spot_angle = 49.0
+
+
+[node name="ArchSpill" type="OmniLight3D" parent="."]
+position = Vector3(0,1.98,-0.83)
+light_color = Color(1,0.75,0.48,1)
+light_energy = 0.56
+light_specular = 0.05
+shadow_enabled = true
+omni_range = 2.95
+omni_attenuation = 0.82
+
+
+
+[node name="MinimalHUD" type="Control" parent="TapeOverlay"]
+mouse_filter = 2
+script = ExtResource("hud")
+
+[node name="Top" type="ColorRect" parent="TapeOverlay"]
+anchor_right = 1.0
+color = Color(0,0,0,1)
+mouse_filter = 2
+
+[node name="Bottom" type="ColorRect" parent="TapeOverlay"]
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(0,0,0,1)
+mouse_filter = 2
